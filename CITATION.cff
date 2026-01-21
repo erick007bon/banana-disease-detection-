@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: "Flores Zambrano"
+    given-names: "Erick Reinaldo"
+    orcid: ""
+title: "BananaAI: Banana Disease Detection using Deep Learning"
+version: 1.0.0
+date-released: 2026-01-21
+url: "https://github.com/erick007bon/banana-disease-detection"
+repository-code: "https://github.com/erick007bon/banana-disease-detection"
+license: MIT
+keywords:
+  - deep-learning
+  - machine-learning
+  - banana
+  - disease-detection
+  - cnn
+  - tensorflow
+  - agriculture
+  - computer-vision
+  - ecuador
+abstract: >-
+  Sistema de Inteligencia Artificial para la detección automática de 
+  enfermedades en plantas de banano utilizando Redes Neuronales 
+  Convolucionales (CNN) con Transfer Learning. El modelo alcanza una 
+  precisión del 100% en la clasificación de 4 tipos de condiciones: 
+  Healthy, Fusarium Wilt, Rhizome Root y Natural Death Leaf.

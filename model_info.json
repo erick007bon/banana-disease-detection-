@@ -1,0 +1,14 @@
+{
+  "classes": [
+    "fusarium_wilt",
+    "healthy",
+    "natural_death_leaf",
+    "rhizome_root"
+  ],
+  "num_classes": 4,
+  "best_accuracy": 1.0,
+  "img_size": [
+    224,
+    224
+  ]
+}

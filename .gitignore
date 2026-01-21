@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+.next/
+out/
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Kaggle credentials (NEVER commit)
+kaggle.json
+
+# Large files (optional - uncomment if needed)
+# *.keras
+# *.tflite
+# *.h5
+
+# Temporary
+*.tmp
+*.temp

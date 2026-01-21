@@ -1,0 +1,29 @@
+# Deep Learning Framework
+tensorflow>=2.15.0
+keras>=3.0.0
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+pillow>=10.0.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Machine Learning Utilities
+scikit-learn>=1.3.0
+
+# Dataset Download
+kaggle>=1.5.0
+gdown>=4.7.0
+
+# Jupyter Notebooks
+jupyter>=1.0.0
+ipykernel>=6.25.0
+
+# Progress Bar
+tqdm>=4.65.0
+
+# Image Augmentation (opcional)
+albumentations>=1.3.0
