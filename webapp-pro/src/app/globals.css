@@ -1,324 +1,203 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================
+   🎨 SENIOR DESIGN SYSTEM - BANANA AI
+   ============================================ */
+
 :root {
-  --primary: #10b981;
-  --primary-dark: #059669;
-  --secondary: #6366f1;
-  --accent: #f59e0b;
-  --danger: #ef4444;
-  --dark: #0f172a;
-  --darker: #020617;
+  /* HSL Colors for Dynamic Theming */
+  --primary-h: 158;
+  --primary-s: 85%;
+  --primary-l: 45%;
+  --primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
+  
+  --secondary-h: 217;
+  --secondary-s: 91%;
+  --secondary-l: 60%;
+  --secondary: hsl(var(--secondary-h), var(--secondary-s), var(--secondary-l));
+  
+  --accent-h: 38;
+  --accent-s: 92%;
+  --accent-l: 50%;
+  --accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+
+  /* Backgrounds */
+  --bg-dark: hsl(222, 47%, 8%);
+  --bg-card: hsla(222, 47%, 12%, 0.6);
+  --bg-glass: hsla(222, 47%, 15%, 0.4);
+
+  /* Shadows */
+  --shadow-glow: 0 0 40px -10px hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.3);
+  --shadow-float: 
+    0 20px 40px -10px rgba(0, 0, 0, 0.5),
+    0 0 20px -5px hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.1);
+  
+  /* Easings */
+  --ease-spring: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* ============================================
+   BASE SETUP
+   ============================================ */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-  min-height: 100vh;
-  color: white;
+  background-color: var(--bg-dark);
+  color: #f8fafc;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 15% 50%, hsla(var(--primary-h), 60%, 20%, 0.15), transparent 40%),
+    radial-gradient(circle at 85% 30%, hsla(var(--secondary-h), 60%, 20%, 0.15), transparent 40%);
+  background-attachment: fixed;
 }
 
-/* Glassmorphism */
-.glass {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px;
+/* ============================================
+   PREMIUM UTILITIES
+   ============================================ */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid hsla(222, 47%, 80%, 0.08);
+  border-top: 1px solid hsla(222, 47%, 80%, 0.15); /* Top Highlight */
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.1),
+    inset 0 0 0 1px hsla(222, 47%, 80%, 0.05);
 }
 
-.glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  transition: all 0.3s ease;
-}
-
-.glass-card:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(16, 185, 129, 0.3);
-  transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(16, 185, 129, 0.1);
-}
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #10b981 0%, #34d399 50%, #6ee7b7 100%);
+.text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, var(--primary) 100%);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  color: transparent;
+  display: inline-block;
 }
 
-.gradient-text-accent {
-  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+.text-gradient-gold {
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  color: transparent;
 }
 
-/* Buttons */
+/* ============================================
+   ADVANCED ANIMATIONS
+   ============================================ */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.hover-lift {
+  transition: transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease-spring);
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: var(--shadow-float);
+  border-color: hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.5);
+}
+
+/* ============================================
+   COMPONENT: BUTTONS
+   ============================================ */
 .btn-primary {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  padding: 14px 32px;
-  border-radius: 12px;
-  font-weight: 600;
+  background: linear-gradient(135deg, var(--primary), #059669);
+  position: relative;
+  overflow: hidden;
   transition: all 0.3s ease;
-  border: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  box-shadow: 0 4px 15px hsla(var(--primary-h), var(--primary-s), 40%, 0.4);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: 0.5s;
+}
+
+.btn-primary:hover::after {
+  left: 100%;
 }
 
 .btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 30px rgba(16, 185, 129, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px hsla(var(--primary-h), var(--primary-s), 40%, 0.6);
 }
 
-.btn-secondary {
-  background: transparent;
-  padding: 14px 32px;
-  border-radius: 12px;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  cursor: pointer;
+/* ============================================
+   COMPONENT: DISEASE CARDS
+   ============================================ */
+.disease-card {
+  @apply relative overflow-hidden rounded-2xl p-6 cursor-pointer;
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.4), rgba(15, 23, 42, 0.6));
+  border: 1px solid hsla(222, 47%, 80%, 0.05);
+  transition: all 0.4s var(--ease-spring);
 }
 
-.btn-secondary:hover {
-  border-color: #10b981;
-  background: rgba(16, 185, 129, 0.1);
-}
-
-/* Neural Network Animation */
-.neural-network {
-  position: relative;
-  width: 100%;
-  height: 400px;
-}
-
-.neuron {
+.disease-card::before {
+  content: '';
   position: absolute;
-  width: 16px;
-  height: 16px;
-  background: radial-gradient(circle, #10b981 0%, #059669 100%);
+  inset: 0;
+  border-radius: 16px; 
+  padding: 1px; 
+  background: linear-gradient(135deg, transparent, hsla(var(--primary-h), 80%, 50%, 0.3), transparent); 
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); 
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); 
+  -webkit-mask-composite: xor; 
+  mask-composite: exclude; 
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.disease-card:hover {
+  transform: translateY(-5px);
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.6), rgba(15, 23, 42, 0.8));
+}
+
+.disease-card:hover::before {
+  opacity: 1;
+}
+
+/* ============================================
+   NEURAL NETWORK VISUALIZATION
+   ============================================ */
+.neural-node {
+  width: 12px;
+  height: 12px;
+  background: #334155;
   border-radius: 50%;
-  box-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
-  animation: pulse 2s infinite;
+  position: relative;
+  transition: all 0.3s ease;
 }
 
-.neuron.active {
-  background: radial-gradient(circle, #f59e0b 0%, #d97706 100%);
-  box-shadow: 0 0 30px rgba(245, 158, 11, 0.8);
-  animation: pulse-active 0.5s infinite;
+.neural-node.active {
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
 }
 
-@keyframes pulse {
-  0%, 100% { transform: scale(1); opacity: 0.8; }
-  50% { transform: scale(1.2); opacity: 1; }
-}
-
-@keyframes pulse-active {
-  0%, 100% { transform: scale(1.2); opacity: 1; }
-  50% { transform: scale(1.5); opacity: 1; }
-}
-
-.connection {
-  position: absolute;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(16, 185, 129, 0.3), rgba(16, 185, 129, 0.8), rgba(16, 185, 129, 0.3));
-  transform-origin: left center;
-  animation: flow 2s infinite linear;
-}
-
-.connection.active {
-  background: linear-gradient(90deg, rgba(245, 158, 11, 0), rgba(245, 158, 11, 1), rgba(245, 158, 11, 0));
+.neural-flow-line {
   height: 2px;
-  animation: flow-fast 0.3s infinite linear;
+  background: linear-gradient(90deg, #334155, var(--primary), #334155);
+  background-size: 200% 100%;
+  animation: flow 2s linear infinite;
+  opacity: 0.5;
 }
 
 @keyframes flow {
-  0% { opacity: 0.3; }
-  50% { opacity: 1; }
-  100% { opacity: 0.3; }
-}
-
-@keyframes flow-fast {
-  0% { opacity: 0.5; }
-  50% { opacity: 1; }
-  100% { opacity: 0.5; }
-}
-
-/* Floating particles */
-.particle {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  background: #10b981;
-  border-radius: 50%;
-  opacity: 0.5;
-  animation: float 8s infinite ease-in-out;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  25% { transform: translateY(-20px) translateX(10px); }
-  50% { transform: translateY(-10px) translateX(-10px); }
-  75% { transform: translateY(-30px) translateX(5px); }
-}
-
-/* Upload area */
-.upload-area {
-  border: 2px dashed rgba(16, 185, 129, 0.4);
-  border-radius: 20px;
-  padding: 60px;
-  text-align: center;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  background: rgba(16, 185, 129, 0.02);
-}
-
-.upload-area:hover {
-  border-color: #10b981;
-  background: rgba(16, 185, 129, 0.1);
-  transform: scale(1.01);
-}
-
-.upload-area.dragover {
-  border-color: #10b981;
-  background: rgba(16, 185, 129, 0.15);
-  transform: scale(1.02);
-}
-
-/* Progress bar */
-.progress-bar {
-  height: 10px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  border-radius: 10px;
-  transition: width 0.5s ease;
-}
-
-.progress-green { background: linear-gradient(90deg, #10b981, #34d399); }
-.progress-red { background: linear-gradient(90deg, #ef4444, #f87171); }
-.progress-yellow { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
-.progress-orange { background: linear-gradient(90deg, #f97316, #fb923c); }
-
-/* Result cards */
-.result-healthy {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.1) 100%);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-}
-
-.result-disease {
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(220, 38, 38, 0.1) 100%);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-}
-
-/* Animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fade-in-up {
-  animation: fadeInUp 0.6s ease forwards;
-}
-
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateX(-50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.slide-in {
-  animation: slideIn 0.5s ease forwards;
-}
-
-/* 3D Card effect */
-.card-3d {
-  perspective: 1000px;
-}
-
-.card-3d-inner {
-  transition: transform 0.6s;
-  transform-style: preserve-3d;
-}
-
-.card-3d:hover .card-3d-inner {
-  transform: rotateY(5deg) rotateX(5deg);
-}
-
-/* Glow effect */
-.glow {
-  box-shadow: 0 0 60px rgba(16, 185, 129, 0.3);
-}
-
-.glow-accent {
-  box-shadow: 0 0 60px rgba(245, 158, 11, 0.3);
-}
-
-/* Stats counter */
-.stat-number {
-  font-size: 3rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, #10b981 0%, #6ee7b7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #1e293b;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #10b981;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #059669;
-}
-
-/* Mobile responsive */
-@media (max-width: 768px) {
-  .stat-number {
-    font-size: 2rem;
-  }
-  
-  .upload-area {
-    padding: 30px;
-  }
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
 }
